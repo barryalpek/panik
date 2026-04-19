@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #121316;
+  --bg-card: #191b1f;
+  --bg-card-hover: #1f2229;
+  --bg-elevated: #1e2026;
+  --border: #282c33;
+  --border-bright: #3a3f48;
+  --text-primary: #c8ccd2;
+  --text-secondary: #8a8f98;
+  --text-muted: #5a5f68;
+  --accent: #c49060;
+  --accent-dim: rgba(196, 144, 96, 0.15);
+  --radius: 10px;
+  --font: 'DM Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Safe area insets for notch devices */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .app-header {
+    padding-top: calc(28px + env(safe-area-inset-top));
+  }
+  .fab-group {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Urgency classes */
+.urgency-past { color: #d07878 !important; font-weight: 700; }
+.urgency-today { color: #d07878 !important; font-weight: 700; animation: pulse 1.5s ease-in-out infinite; }
+.urgency-tomorrow { color: #d8a060 !important; font-weight: 600; }
+.urgency-soon { color: #c8a060 !important; font-weight: 600; }
+.urgency-week { color: #c49060 !important; }
+.urgency-two-weeks { color: #8090a0 !important; }
+.urgency-later { color: var(--text-muted) !important; }
+
+/* Animations */
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.42} }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 600px; }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.spinner {
+  width: 22px; height: 22px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.list-item { animation: fadeInUp 0.28s ease-out both; }
+.fade-in { animation: fadeIn 0.3s ease-out; }
+.slide-down { animation: slideDown 0.22s ease-out; overflow: hidden; }
+
+.overlay { animation: fadeIn 0.15s ease-out; }
+.modal-panel { animation: slideUpFade 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.check-mark { animation: checkPop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2); display: block; }
+
+/* Interactive states */
+.deadline-card { transition: background .14s ease, transform .14s ease; }
+.deadline-card:hover { background: var(--bg-card-hover) !important; }
+.deadline-card:active { transform: scale(0.995); }
+
+.course-card { transition: background .14s ease; }
+.course-card:hover { background: var(--bg-card-hover) !important; }
+
+.fab { transition: transform .18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow .18s ease; }
+.fab-primary:hover { transform: scale(1.06); box-shadow: 0 6px 20px rgba(196,144,96,0.25); }
+.fab-primary:active { transform: scale(0.94); }
+.fab-secondary:hover { transform: scale(1.08); }
+.fab-secondary:active { transform: scale(0.94); }
+
+.check-btn { transition: background .14s ease, border-color .14s ease, transform .1s ease; }
+.check-btn:active { transform: scale(0.88); }
+
+.del-btn { transition: opacity .14s ease; }
+.del-btn:hover { opacity: 0.85 !important; }
+
+button { transition: background .14s ease, color .14s ease, border-color .14s ease, opacity .14s ease; }
+
+input, select { font-family: var(--font) !important; }
+input:focus, select:focus { border-color: var(--accent) !important; outline: none; }
+select option { background: var(--bg-card); color: var(--text-primary); }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.5); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
